@@ -29,7 +29,7 @@ public class OutstandingAuto extends LinearOpMode {
            // robot.setupSidewall();
             robot.drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 0.0, 0.0, AngleUnit.RADIANS, 0.0);
             robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.8, 500));
-            //robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(40.0, 0.0, 0.0)));
+           // robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 0.0, 0.0)));
         } else if (robot.startPosition.getValue().equals("uptilt")){
             robot.setupUpTilt();
         }
@@ -46,6 +46,10 @@ public class OutstandingAuto extends LinearOpMode {
             telemetry.addData("h: ", robot.drivetrain.pos.theta);
             telemetry.update();
             robot.checkRobotState();
+        }
+
+        while (opModeIsActive() && !isStopRequested()) {
+            sleep(500);
         }
 
 
