@@ -25,6 +25,20 @@ public class OutstandingAuto extends LinearOpMode {
         robot.robotInit(hardwareMap, telemetry);
         robot.autoOptions.selectOptions(this);
 
+        if (robot.allianceColor.getValue().equals("red") && robot.startPosition.getValue().equals("uptilt")){
+            robot.limelight.pipelineSwitch(robot.RED_UPTILT_PIPELINE);
+        }
+       else if (robot.allianceColor.getValue().equals("red") && robot.startPosition.getValue().equals("downtilt")){
+            robot.limelight.pipelineSwitch(robot.RED_DOWNTILT_PIPELINE);
+        }
+       else if (robot.allianceColor.getValue().equals("blue") && robot.startPosition.getValue().equals("uptilt")){
+            robot.limelight.pipelineSwitch(robot.BLUE_UPTILT_PIPELINE);
+        }
+        else if (robot.allianceColor.getValue().equals("blue") && robot.startPosition.getValue().equals("downtilt")){
+            robot.limelight.pipelineSwitch(robot.BLUE_DOWNTILT_PIPELINE);
+        }
+
+
         if (robot.startPosition.getValue().equals("sidewall")){
            // robot.setupSidewall();
             robot.drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 0.0, 0.0, AngleUnit.RADIANS, 0.0);
@@ -35,6 +49,7 @@ public class OutstandingAuto extends LinearOpMode {
         }
         waitForStart();
 
+        robot.limelight.start();
         robot.drivetrain.initOdoPos(robot.drivetrain.pose2D.getX(DistanceUnit.CM), robot.drivetrain.pose2D.getY(DistanceUnit.CM), robot.drivetrain.pose2D.getHeading(AngleUnit.RADIANS));
         sleep((long) robot.startDelay.getValue() * 1000);
 
@@ -48,6 +63,7 @@ public class OutstandingAuto extends LinearOpMode {
             robot.checkRobotState();
         }
 
+        robot.limelight.stop();
         while (opModeIsActive() && !isStopRequested()) {
             sleep(500);
         }

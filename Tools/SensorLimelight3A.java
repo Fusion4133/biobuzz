@@ -90,18 +90,19 @@ public class SensorLimelight3A extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            LLStatus status = limelight.getStatus();
+            /*LLStatus status = limelight.getStatus();
             telemetry.addData("Name", "%s",
                     status.getName());
             telemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
                     status.getTemp(), status.getCpu(),(int)status.getFps());
             telemetry.addData("Pipeline", "Index: %d, Type: %s",
                     status.getPipelineIndex(), status.getPipelineType());
+*/
 
             LLResult result = limelight.getLatestResult();
             if (result.isValid()) {
                 // Access general information
-                Pose3D botpose = result.getBotpose();
+               /* Pose3D botpose = result.getBotpose();
                 double captureLatency = result.getCaptureLatency();
                 double targetingLatency = result.getTargetingLatency();
                 double parseLatency = result.getParseLatency();
@@ -133,23 +134,24 @@ public class SensorLimelight3A extends LinearOpMode {
                 for (LLResultTypes.DetectorResult dr : detectorResults) {
                     telemetry.addData("Detector", "Class: %s, Area: %.2f", dr.getClassName(), dr.getTargetArea());
                 }
-
+*/
                 // Access fiducial results
                 List<LLResultTypes.FiducialResult> fiducialResults = result.getFiducialResults();
                 for (LLResultTypes.FiducialResult fr : fiducialResults) {
                     telemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees());
                 }
+                telemetry.update();
 
                 // Access color results
-                List<LLResultTypes.ColorResult> colorResults = result.getColorResults();
+               /* List<LLResultTypes.ColorResult> colorResults = result.getColorResults();
                 for (LLResultTypes.ColorResult cr : colorResults) {
                     telemetry.addData("Color", "X: %.2f, Y: %.2f", cr.getTargetXDegrees(), cr.getTargetYDegrees());
                 }
-            } else {
-                telemetry.addData("Limelight", "No data available");
+                */
+//            } else {
+//                telemetry.addData("Limelight", "No data available");
             }
 
-            telemetry.update();
         }
         limelight.stop();
     }
