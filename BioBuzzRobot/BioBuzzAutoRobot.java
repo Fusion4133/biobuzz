@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.BioBuzzRobot;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
@@ -92,6 +94,20 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 */
 
     }
+
+    public boolean isHiveTipped(){
+        LLResult result;
+        for (int i = 0; i < 3; i ++ ){
+            result = limelight.getLatestResult();
+            if (result.isValid() && result.getFiducialResults().size() >= 1) {
+                return false;
+            }
+
+        }
+        return true;
+    }
+
+
 
     public void checkRobotState(){
         drivetrain.checkDriveState(autoCommands);
