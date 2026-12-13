@@ -34,6 +34,88 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     public StateMachineCommands autoCommands = new StateMachineCommands();
 
+    public Vector UP_TILT_HOME = new Vector(80.0, 50.0, Math.PI/6.0);
+
+    public Vector DOWN_TILT_HOME = new Vector(120.0, 298.0, Math.PI/2.0);
+
+    public void driveToUptilt (){
+        if (allianceColor.getValue().equals("red")) {
+            limelight.pipelineSwitch(RED_UPTILT_PIPELINE);
+        }
+        else if (allianceColor.getValue().equals("blue")) {
+            limelight.pipelineSwitch(BLUE_UPTILT_PIPELINE);
+        }
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+    }
+
+    public void driveToDowntilt (){
+        if (allianceColor.getValue().equals("red")) {
+            limelight.pipelineSwitch(RED_DOWNTILT_PIPELINE);
+        }
+        else if (allianceColor.getValue().equals("blue")) {
+            limelight.pipelineSwitch(BLUE_DOWNTILT_PIPELINE);
+        }
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+    }
+
+    public void collectUptiltFlower (){
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(70.0, 120.0, Math.PI)));
+        //TODO drop the bar
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(40.0, 120.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITTIME, StateMachineCommand.SystemTypes.DRIVE, 1000));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, 70.0, 120.0, Math.PI));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
+        //TODO move bar up
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+    }
+
+    public void shootUptilt (){
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(141.0, 22.5, 3.0 * Math.PI/2.0)));
+
+        //wait for robot to get to postition before shooting
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.SHOOTER, StateMachineCommand.SystemTypes.DRIVE));
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.SHOOT));
+
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.STOP));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVEABOUTPOS, 0.8, new Vector(141.0, 40.0, 3.0 * Math.PI / 2.0)));
+
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+    }
+    public void collectDowntiltFlower (){
+        //TODO drop the bar
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(120.0, 322.0, Math.PI/2.0));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITTIME, StateMachineCommand.SystemTypes.DRIVE, 1000));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
+        //TODO move bar up
+      }
+    public void shootDowntilt() {
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(141.0, 338.0, Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.SHOOTER, StateMachineCommand.SystemTypes.DRIVE));
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.SHOOT));
+        autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.STOP));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+
+    }
+    public void collectPreloaded(){
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(75.0, 179.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.8, 500));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(75.0, 179.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+
+    }
+
 
     public void setupSidewall(){
         drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 0.0, 180.3, AngleUnit.RADIANS, 0.0);
