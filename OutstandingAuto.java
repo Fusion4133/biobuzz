@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -19,9 +20,12 @@ public class OutstandingAuto extends LinearOpMode {
 
     BioBuzzAutoRobot robot = new BioBuzzAutoRobot();
 
+    public ElapsedTime autonomousTimer = new ElapsedTime();
+
+    public static final double PARK_TIME = 2800;
+
     @Override
     public void runOpMode() throws InterruptedException {
-
         robot.robotInit(hardwareMap, telemetry);
         robot.autoOptions.selectOptions(this);
 
@@ -49,11 +53,13 @@ public class OutstandingAuto extends LinearOpMode {
         }
         waitForStart();
 
+        autonomousTimer.reset();
+
         robot.limelight.start();
         robot.drivetrain.initOdoPos(robot.drivetrain.pose2D.getX(DistanceUnit.CM), robot.drivetrain.pose2D.getY(DistanceUnit.CM), robot.drivetrain.pose2D.getHeading(AngleUnit.RADIANS));
         sleep((long) robot.startDelay.getValue() * 1000);
 
-        while (opModeIsActive() && !isStopRequested() && robot.isRobotOccupied) {
+        while (opModeIsActive() && !isStopRequested() && robot.isRobotOccupied && autonomousTimer.milliseconds() < PARK_TIME) {
             //line below refreshes the odometry every time the robot begins auto.
             robot.drivetrain.odoLogic();
             telemetry.addData("x: ", robot.drivetrain.pos.x);
@@ -62,6 +68,9 @@ public class OutstandingAuto extends LinearOpMode {
             telemetry.update();
             robot.checkRobotState();
         }
+
+        //TODO Park
+
 
         robot.limelight.stop();
         while (opModeIsActive() && !isStopRequested()) {

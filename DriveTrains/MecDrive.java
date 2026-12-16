@@ -28,7 +28,8 @@ public class MecDrive {
         WAITSERVO,
         DRIVETOPOS,
         DRIVEABOUTPOS,
-        DRIVETIME
+        DRIVETIME,
+        STRAFETIME
 
     }
 
@@ -73,6 +74,7 @@ public class MecDrive {
         DRIVINGFORWARD,
         DRIVINGBACKWARD,
         DRIVINGTIME,
+        STRAFINGTIME,
         TURNINGLEFT,
         TURNINGRIGHT,
         STRAFINGRIGHT,

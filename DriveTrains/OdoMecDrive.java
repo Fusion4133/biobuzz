@@ -905,6 +905,12 @@ public class OdoMecDrive extends MecDrive {
                             currentDriveState = DriveState.DRIVINGTIME;
                             break;
 
+                        case STRAFETIME:
+                            //programmed so a positive strafes right and negative strafes left
+                            driveTimer.reset();
+                            setDrivePowers(currentDriveCommand.power, -currentDriveCommand.power, -currentDriveCommand.power, currentDriveCommand.power);
+                            currentDriveState = DriveState.STRAFINGTIME;
+                            break;
                     }
 
 
@@ -964,6 +970,12 @@ public class OdoMecDrive extends MecDrive {
                     setDrivePowers(0.0, 0.0, 0.0, 0.0);
                     currentDriveState = DriveState.STOPPED;
 
+                }
+                break;
+            case STRAFINGTIME:
+                if (driveTimer.milliseconds() > currentDriveCommand.distance) {
+                    setDrivePowers(0.0, 0.0, 0.0, 0.0);
+                    currentDriveState = DriveState.STOPPED;
                 }
                 break;
         }
