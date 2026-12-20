@@ -11,18 +11,17 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.BioBuzzRobot.BioBuzzAutoRobot;
 import org.firstinspires.ftc.teamcode.DriveTrains.MecDrive;
 import org.firstinspires.ftc.teamcode.StateMachine.StateMachineDriveCommand;
+import org.firstinspires.ftc.teamcode.StateMachine.StateMachineWaitCommand;
 import org.firstinspires.ftc.teamcode.Tools.Vector;
 
 @Autonomous
 public class OutstandingAuto extends LinearOpMode {
     // have to use LinearOpMode to use AutoOptions
 
-
     BioBuzzAutoRobot robot = new BioBuzzAutoRobot();
-
     public ElapsedTime autonomousTimer = new ElapsedTime();
-
     public static final double PARK_TIME = 2800;
+
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -69,7 +68,9 @@ public class OutstandingAuto extends LinearOpMode {
             robot.checkRobotState();
         }
 
-        //TODO Park
+        while (opModeIsActive() && !isStopRequested() && /* robot.isRobotOccupied*/ autonomousTimer.milliseconds() >= PARK_TIME) {
+            robot.goPark();
+        }
 
 
         robot.limelight.stop();

@@ -35,8 +35,10 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     public StateMachineCommands autoCommands = new StateMachineCommands();
 
     public Vector UP_TILT_HOME = new Vector(80.0, 50.0, 7.0 * Math.PI/6.0);
-
     public Vector DOWN_TILT_HOME = new Vector(120.0, 298.0, Math.PI/2.0);
+    public Vector UP_TILT_PARK = new Vector(76.0, 237.0, 0.0);
+    public Vector DOWN_TILT_PARK = new Vector(76.0, 305.0, 0.0);
+
 
     public void driveToUptilt (){
         if (allianceColor.getValue().equals("red")) {
@@ -108,12 +110,69 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(75.0, 179.0, Math.PI)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.8, 500));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.4, 500));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(75.0, 179.0, Math.PI)));
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI/2.0)));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
 
+    }
+
+    public void collectLoadingZoneToDowntiltHome(){
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.4, 750));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+    }
+
+    public void collectLoadingZoneToUptiltHome(){
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.4, 750));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.STOP));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+    }
+
+    /*
+    public void pushRobotToUptiltPark(){
+        //TODO figure out how to add time to the "PARK_TIME" when we have to push the other robot
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(56.0, 152.0, 3.0 * Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.STRAFETIME, 0.4, 1000)); //drive backwards into wall, intake is facing the hive structure
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.8, 2000));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 180.0, 3.0 * Math.PI/2.0))); //move backwards and out of the way to avoid hitting other robot
+        goPark(); //TODO figure out if this is ok to do??
+
+    }
+
+    public void pushRobotToDowntiltPark(){
+        //TODO figure out how to add time to the "PARK_TIME" when we have to push the other robot
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(56.0, 152.0, 3.0 * Math.PI/2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.STRAFETIME, 0.4, 1000)); //drive backwards into wall, intake is facing the hive structure
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.8, 3000));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 180.0, 3.0 * Math.PI/2.0))); //move backwards and out of the way to avoid hitting other robot
+        goPark(); //TODO figure out if this is ok to do??
+        }
+    */
+
+    public void goPark() {
+        if (drivetrain.pos.y < 90.0 ) {
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+        } else if (drivetrain.pos.y > 270.0 ) {
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+        }
+
+        if (startPosition.getValue().equals("uptilt")) {
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_PARK));
+        } else  {
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_PARK));
+        }
+
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.3, 250));
     }
 
 
