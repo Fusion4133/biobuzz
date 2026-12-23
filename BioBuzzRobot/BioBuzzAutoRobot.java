@@ -36,8 +36,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     public Vector UP_TILT_HOME = new Vector(80.0, 50.0, 7.0 * Math.PI/6.0);
     public Vector DOWN_TILT_HOME = new Vector(120.0, 298.0, Math.PI/2.0);
-    public Vector UP_TILT_PARK = new Vector(76.0, 237.0, 0.0);
-    public Vector DOWN_TILT_PARK = new Vector(76.0, 305.0, 0.0);
+    public Vector UP_TILT_PARK = new Vector(60.0, 225.0, 0.0);
+    public Vector DOWN_TILT_PARK = new Vector(60.0, 305.0, 0.0);
 
 
     public void driveToUptilt (){
@@ -160,10 +160,12 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     */
 
     public void goPark() {
+        stopAndReset();
+        autoCommands = new StateMachineCommands();
         if (drivetrain.pos.y < 90.0 ) {
-            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVEABOUTPOS, 0.8, UP_TILT_HOME));
         } else if (drivetrain.pos.y > 270.0 ) {
-            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_HOME));
+            autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVEABOUTPOS, 0.8, DOWN_TILT_HOME));
         }
 
         if (startPosition.getValue().equals("uptilt")) {
@@ -172,9 +174,15 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
             autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_PARK));
         }
 
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.3, 250));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.3, 750));
     }
 
+
+    public void stopAndReset() {
+        drivetrain.drivetrainStopAndReset();
+        shooter.shooterStopAndReset();
+        intake.intakeStopAndReset();
+    }
 
     public void setupSidewall(){
         drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 0.0, 180.3, AngleUnit.RADIANS, 0.0);
@@ -183,19 +191,21 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     public void setupUpTilt(){
       //  drivetrain.initOdoPos(121.9, 0.0, 0.0);
-        drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 141.0, 22.5, AngleUnit.RADIANS, 3.0 * Math.PI/2.0);
+        drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 139.5, 29.0, AngleUnit.RADIANS, 3.0 * Math.PI/2.0);
         //autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
         //wait for shooter to be ready to shoot (built in)
         //autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.SHOOT));
         // wait 2 seconds for balls to shoot before stopping (built in)
         //autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.STOP));
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVEABOUTPOS, 0.8, new Vector(141.0, 40.0, 3.0 * Math.PI / 2.0)));
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(71.0, 23.0, Math.PI)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVEABOUTPOS, 0.8, new Vector(139.5, 46.0, 3.0 * Math.PI / 2.0)));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(101.0, 29.0, Math.PI)));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.STRAFETIME, -0.4, 500));
         // wait till we drive to postition to turn on intake
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.5, 750));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.35, 1750));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.35, 500));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.35, 500));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, UP_TILT_HOME));
 /*
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.35, new Vector(40.0, 22.0, Math.PI)));

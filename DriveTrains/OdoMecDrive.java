@@ -74,7 +74,7 @@ public class OdoMecDrive extends MecDrive {
 
     //TODO
     public static final double rampDownDistance = 25.0;
-    public static final double minimumMotorPower = 0.15;
+    public static final double minimumMotorPower = 0.20;
 
     public ElapsedTime driveTimer = new ElapsedTime();
     //This is to display telemetry for odometry values in autonomous
@@ -98,7 +98,7 @@ public class OdoMecDrive extends MecDrive {
         pinPoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
         //TODO get numbers
-        pinPoint.setOffsets(0.0, 0.0, DistanceUnit.CM);
+        pinPoint.setOffsets(0.0, 14.5, DistanceUnit.CM);
         pinPoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinPoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
         pinPoint.resetPosAndIMU();

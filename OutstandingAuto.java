@@ -20,7 +20,7 @@ public class OutstandingAuto extends LinearOpMode {
 
     BioBuzzAutoRobot robot = new BioBuzzAutoRobot();
     public ElapsedTime autonomousTimer = new ElapsedTime();
-    public static final double PARK_TIME = 2800;
+    public static final double PARK_TIME = 15000;
 
 
     @Override
@@ -45,7 +45,7 @@ public class OutstandingAuto extends LinearOpMode {
         if (robot.startPosition.getValue().equals("sidewall")){
            // robot.setupSidewall();
             robot.drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 0.0, 0.0, AngleUnit.RADIANS, 0.0);
-            robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.8, 500));
+            robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, 0.15, 500));
            // robot.autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 0.0, 0.0)));
         } else if (robot.startPosition.getValue().equals("uptilt")){
             robot.setupUpTilt();
@@ -68,8 +68,15 @@ public class OutstandingAuto extends LinearOpMode {
             robot.checkRobotState();
         }
 
-        while (opModeIsActive() && !isStopRequested() && /* robot.isRobotOccupied*/ autonomousTimer.milliseconds() >= PARK_TIME) {
-            robot.goPark();
+        robot.goPark();
+
+        while (opModeIsActive() && !isStopRequested()  /* robot.isRobotOccupied*/ ) {
+            robot.drivetrain.odoLogic();
+            telemetry.addData("x: ", robot.drivetrain.pos.x);
+            telemetry.addData("y: ", robot.drivetrain.pos.y);
+            telemetry.addData("h: ", robot.drivetrain.pos.theta);
+            telemetry.update();
+            robot.checkRobotState();
         }
 
 

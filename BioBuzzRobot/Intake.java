@@ -67,9 +67,13 @@ public class Intake {
 
     public void intakeInit(HardwareMap hwMap, Telemetry telem) {
         intakeMotor = hwMap.dcMotor.get("im");
-        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        //intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
 
+    public void intakeStopAndReset(){
+        intakeMotor.setPower(0.0);
+        currentIntakeState = IntakeState.READY;
+    }
 
 }

@@ -144,4 +144,10 @@ public class Shooter {
         pollenMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
+    public void shooterStopAndReset(){
+        nectarMotor.setPower(0.0);
+        pollenMotor.setPower(0.0);
+        currentShooterState = ShooterState.STOPPED;
+    }
+
 }

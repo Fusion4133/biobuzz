@@ -10,6 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.teamcode.BioBuzzRobot.Intake;
 
 
 public class MecDrive {
@@ -314,4 +315,13 @@ public class MecDrive {
 
         stopDriveMotors();
     }
+
+    public void drivetrainStopAndReset(){
+        setDrivePowers(0.0,0.0,0.0,0.0);
+        currentDriveState = DriveState.STOPPED;
+    }
+
+
+
+
 }
