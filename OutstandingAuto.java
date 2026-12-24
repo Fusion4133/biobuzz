@@ -22,6 +22,18 @@ public class OutstandingAuto extends LinearOpMode {
     public ElapsedTime autonomousTimer = new ElapsedTime();
     public static final double PARK_TIME = 15000;
 
+    public void runStateMachine(boolean isParking){
+        while (opModeIsActive() && !isStopRequested() && robot.isRobotOccupied && (autonomousTimer.milliseconds() < PARK_TIME || isParking)) {
+            //line below refreshes the odometry every time the robot begins auto.
+            robot.drivetrain.odoLogic();
+            telemetry.addData("x: ", robot.drivetrain.pos.x);
+            telemetry.addData("y: ", robot.drivetrain.pos.y);
+            telemetry.addData("h: ", robot.drivetrain.pos.theta);
+            telemetry.update();
+            robot.checkRobotState();
+        }
+
+    }
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -58,26 +70,11 @@ public class OutstandingAuto extends LinearOpMode {
         robot.drivetrain.initOdoPos(robot.drivetrain.pose2D.getX(DistanceUnit.CM), robot.drivetrain.pose2D.getY(DistanceUnit.CM), robot.drivetrain.pose2D.getHeading(AngleUnit.RADIANS));
         sleep((long) robot.startDelay.getValue() * 1000);
 
-        while (opModeIsActive() && !isStopRequested() && robot.isRobotOccupied && autonomousTimer.milliseconds() < PARK_TIME) {
-            //line below refreshes the odometry every time the robot begins auto.
-            robot.drivetrain.odoLogic();
-            telemetry.addData("x: ", robot.drivetrain.pos.x);
-            telemetry.addData("y: ", robot.drivetrain.pos.y);
-            telemetry.addData("h: ", robot.drivetrain.pos.theta);
-            telemetry.update();
-            robot.checkRobotState();
-        }
+       runStateMachine(false);
 
         robot.goPark();
 
-        while (opModeIsActive() && !isStopRequested()  /* robot.isRobotOccupied*/ ) {
-            robot.drivetrain.odoLogic();
-            telemetry.addData("x: ", robot.drivetrain.pos.x);
-            telemetry.addData("y: ", robot.drivetrain.pos.y);
-            telemetry.addData("h: ", robot.drivetrain.pos.theta);
-            telemetry.update();
-            robot.checkRobotState();
-        }
+       runStateMachine(true);
 
 
         robot.limelight.stop();

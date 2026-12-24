@@ -41,6 +41,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
 
     public void driveToUptilt (){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         if (allianceColor.getValue().equals("red")) {
             limelight.pipelineSwitch(RED_UPTILT_PIPELINE);
         }
@@ -52,6 +54,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
 
     public void driveToDowntilt (){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         if (allianceColor.getValue().equals("red")) {
             limelight.pipelineSwitch(RED_DOWNTILT_PIPELINE);
         }
@@ -63,6 +67,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
 
     public void collectUptiltFlower (){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(70.0, 120.0, Math.PI)));
         //TODO drop the bar
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
@@ -75,6 +81,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
 
     public void shootUptilt (){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(141.0, 22.5, 3.0 * Math.PI/2.0)));
 
@@ -89,6 +97,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
     public void collectDowntiltFlower (){
         //TODO drop the bar
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(120.0, 322.0, Math.PI/2.0)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITTIME, StateMachineCommand.SystemTypes.DRIVE, 1000));
@@ -97,6 +107,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
         //TODO move bar up
       }
     public void shootDowntilt() {
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(141.0, 338.0, Math.PI/2.0)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.SHOOTER, StateMachineCommand.SystemTypes.DRIVE));
@@ -106,6 +118,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     }
     public void collectPreloaded(){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(80.0, 240.0, Math.PI)));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(75.0, 179.0, Math.PI)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
@@ -119,6 +133,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
 
     public void collectLoadingZoneToDowntiltHome(){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
@@ -129,6 +145,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     }
 
     public void collectLoadingZoneToUptiltHome(){
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(62.0, 270.0, Math.PI)));
         autoCommands.addCommand(new StateMachineWaitCommand(WaitComponent.WaitCommand.WAITCOMPONENT, StateMachineCommand.SystemTypes.INTAKE, StateMachineCommand.SystemTypes.DRIVE));
         autoCommands.addCommand(new StateMachineIntakeCommand(Intake.IntakeCommand.COLLECT));
@@ -141,6 +159,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     /*
     public void pushRobotToUptiltPark(){
         //TODO figure out how to add time to the "PARK_TIME" when we have to push the other robot
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(56.0, 152.0, 3.0 * Math.PI/2.0)));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.STRAFETIME, 0.4, 1000)); //drive backwards into wall, intake is facing the hive structure
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.8, 2000));
@@ -151,6 +171,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     public void pushRobotToDowntiltPark(){
         //TODO figure out how to add time to the "PARK_TIME" when we have to push the other robot
+        isRobotOccupied = true;
+        autoCommands = new StateMachineCommands();
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, new Vector(56.0, 152.0, 3.0 * Math.PI/2.0)));
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.STRAFETIME, 0.4, 1000)); //drive backwards into wall, intake is facing the hive structure
         autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.8, 3000));
@@ -160,6 +182,7 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
     */
 
     public void goPark() {
+        isRobotOccupied = true;
         stopAndReset();
         autoCommands = new StateMachineCommands();
         if (drivetrain.pos.y < 90.0 ) {
