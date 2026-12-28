@@ -20,7 +20,7 @@ public class OutstandingAuto extends LinearOpMode {
 
     BioBuzzAutoRobot robot = new BioBuzzAutoRobot();
     public ElapsedTime autonomousTimer = new ElapsedTime();
-    public static final double PARK_TIME = 15000;
+    public static final double PARK_TIME = 100;
 
     public void runStateMachine(boolean isParking){
         while (opModeIsActive() && !isStopRequested() && robot.isRobotOccupied && (autonomousTimer.milliseconds() < PARK_TIME || isParking)) {

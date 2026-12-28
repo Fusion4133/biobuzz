@@ -74,7 +74,7 @@ public class OdoMecDrive extends MecDrive {
 
     //TODO
     public static final double rampDownDistance = 25.0;
-    public static final double minimumMotorPower = 0.20;
+    public static final double minimumMotorPower = 0.25;
 
     public ElapsedTime driveTimer = new ElapsedTime();
     //This is to display telemetry for odometry values in autonomous

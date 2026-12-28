@@ -197,7 +197,7 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
             autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETOPOS, 0.8, DOWN_TILT_PARK));
         }
 
-        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.3, 750));
+        autoCommands.addCommand(new StateMachineDriveCommand(MecDrive.DriveCommand.DRIVETIME, -0.3, 900));
     }
 
 
@@ -214,7 +214,8 @@ public class BioBuzzAutoRobot extends BioBuzzRobot {
 
     public void setupUpTilt(){
       //  drivetrain.initOdoPos(121.9, 0.0, 0.0);
-        drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 139.5, 29.0, AngleUnit.RADIANS, 3.0 * Math.PI/2.0);
+        drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 51.5, 123.5, AngleUnit.RADIANS, Math.PI);
+       // drivetrain.pose2D = new Pose2D(DistanceUnit.CM, 139.5, 29.0, AngleUnit.RADIANS, 3.0 * Math.PI/2.0);
         //autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.TURNON));
         //wait for shooter to be ready to shoot (built in)
         //autoCommands.addCommand(new StateMachineShooterCommand(Shooter.ShooterCommand.SHOOT));
