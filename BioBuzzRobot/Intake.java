@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.StateMachine.StateMachineIntakeCommand;
 
 public class Intake {
     public DcMotor intakeMotor;
+    public DcMotor intakePollenMotor;
     public IntakeState currentIntakeState = IntakeState.READY;
     public StateMachineIntakeCommand currentIntakeCommand;
 
@@ -50,12 +51,16 @@ public class Intake {
                     switch (currentIntakeCommand.command) {
                         case COLLECT:
                             intakeMotor.setPower(COLLECT_MOTOR_SPEED);
+                            intakePollenMotor.setPower(COLLECT_MOTOR_SPEED);
                             break;
                         case EJECT:
                             intakeMotor.setPower(EJECT_MOTOR_SPEED);
+                            //if needed for eject, although we do not think its necessary
+                           // intakePollenMotor.setPower(EJECT_MOTOR_SPEED);
                             break;
                         case STOP:
                             intakeMotor.setPower(0.0);
+                            intakePollenMotor.setPower(0.0);
                             break;
 
                     }
@@ -67,12 +72,16 @@ public class Intake {
 
     public void intakeInit(HardwareMap hwMap, Telemetry telem) {
         intakeMotor = hwMap.dcMotor.get("im");
+        intakePollenMotor = hwMap.dcMotor.get("ipm");
         //intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        intakePollenMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
 
     public void intakeStopAndReset(){
         intakeMotor.setPower(0.0);
+        intakePollenMotor.setPower(0.0);
         currentIntakeState = IntakeState.READY;
     }
 

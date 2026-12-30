@@ -140,6 +140,7 @@ public class Shooter {
         pollenServo = hwMap.servo.get("pss");
 
         pollenMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        nectarMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         nectarMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pollenMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }

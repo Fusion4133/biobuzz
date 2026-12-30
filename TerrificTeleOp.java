@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -20,6 +22,13 @@ public class TerrificTeleOp extends OpMode {
     public double inc = 100;
 
 
+    public double p = 0.91;
+    public double i = 0.0;
+    public double d = 0.0;
+    public double f = 9.0792;
+    public PIDFCoefficients pidfC = new PIDFCoefficients(p,i,d,f);
+
+
     @Override
     public void init() {
         robot.robotInit(hardwareMap, telemetry);
@@ -27,6 +36,9 @@ public class TerrificTeleOp extends OpMode {
 
         tempNectarVelocity = Shooter.NECTAR_MOTOR_VELOCITY;
         tempPollenVelocity = Shooter.POLLEN_MOTOR_VELOCITY;
+
+        robot.shooter.nectarMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfC);
+
 
     }
 
@@ -52,15 +64,20 @@ public class TerrificTeleOp extends OpMode {
 
         telemetry.addData("nectar shooter velocity", robot.shooter.nectarMotor.getVelocity());
         telemetry.addData("pollen shooter velocity", robot.shooter.pollenMotor.getVelocity());
+        telemetry.addData("p", p);
+        telemetry.addData("increment", inc);
 
         if (gamepad1.right_trigger > 0.4) {
             robot.intake.intakeMotor.setPower(Intake.COLLECT_MOTOR_SPEED);
+            robot.intake.intakePollenMotor.setPower(Intake.COLLECT_MOTOR_SPEED);
         }
         else if (gamepad1.left_trigger > 0.4) {
             robot.intake.intakeMotor.setPower(Intake.EJECT_MOTOR_SPEED);
+            robot.intake.intakePollenMotor.setPower(Intake.EJECT_MOTOR_SPEED);
         }
         else {
             robot.intake.intakeMotor.setPower(0.0);
+            robot.intake.intakePollenMotor.setPower(0.0);
         }
 
         if (gamepad2.left_trigger > 0.4){
@@ -102,16 +119,23 @@ public class TerrificTeleOp extends OpMode {
             // += is shorthand for tempPollenVelocity = tempPollenVelocity + inc
             if (gamepad2.right_trigger > 0.4) {
                 tempNectarVelocity += inc;
+                //p += inc;
+                //pidfC.p = p;
+                //robot.shooter.nectarMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfC);
             }
 
             if (gamepad2.left_trigger >0.4) {
-                tempPollenVelocity += inc;
+               tempPollenVelocity += inc;
+
             }
         }
 
         if (gamepad2.dpadDownWasPressed()) {
             if (gamepad2.right_trigger >0.4) {
                 tempNectarVelocity -= inc;
+                //p -= inc;
+                //pidfC.p = p;
+                //robot.shooter.nectarMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfC);
             }
 
             if (gamepad2.left_trigger > 0.4) {
@@ -122,12 +146,13 @@ public class TerrificTeleOp extends OpMode {
 
         if (gamepad2.dpadLeftWasPressed()) {
             inc /= 10.0;
-
         }
 
         if (gamepad2.dpadRightWasPressed()) {
             inc *= 10.0;
         }
+
+
 
 
 
